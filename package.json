@@ -36,11 +36,12 @@
     "check": "pnpm icons:verify && pnpm verify:citations && pnpm verify:citations:test && pnpm review:selector:test && pnpm typecheck && pnpm licenses:verify:test && pnpm licenses:verify && pnpm test && pnpm build && pnpm test:pages && pnpm test:package && pnpm test:e2e && pnpm audit:high",
     "verify:citations": "python3 scripts/verify-plan-citations.py",
     "verify:citations:test": "python3 scripts/verify_plan_citations_test.py",
-    "verify:citations:refresh": "python3 scripts/verify-plan-citations.py --refresh"
+    "verify:citations:refresh": "python3 scripts/verify-plan-citations.py --refresh",
+    "check:fast": "pnpm icons:verify && pnpm typecheck && pnpm test"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.12.1",
+    "@axe-core/playwright": "4.14.1",
     "@phosphor-icons/core": "2.1.1",
-    "@playwright/test": "1.62.1"
+    "@playwright/test": "1.65.2"
   }
 }
