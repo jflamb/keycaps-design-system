@@ -6,11 +6,11 @@ This repository is enrolled in the [Multi-AI Operating Charter](https://jflamb.g
 
 ## Repository map
 
-- `packages/`: Workspace packages (`tokens`, `react`, `storybook`, and consumer test packages).
-- `apps/`: Demo/consumer apps used to verify packaging and integration.
+- `packages/`: Publishable workspace packages (`tokens` and `react`).
+- `apps/`: Storybook documentation and review app (`storybook`, `@jflamb/keycaps-storybook`).
 - `scripts/`: Icon vendoring/verification, font license inventory, citation checks, release verification, and Storybook Pages checks.
-- `tests/`: Playwright E2E and visual/accessibility verification suites.
-- `docs/` & `design-qa.md`: Design guidance and QA records.
+- `tests/`: Consumer packaging/compile fixtures (`tests/consumer/`) and Playwright E2E/visual/accessibility suites (`tests/e2e/`).
+- `docs/` & `design-qa.md`: Design guidance, component status (`docs/component-status.md`), and QA records.
 
 ## Local workflow & verification
 
@@ -27,4 +27,4 @@ pnpm check             # full CI gate (icons, citations, typecheck, licenses, te
 
 - **Single source of truth:** Keycaps owns tokens, fonts, and component contracts; consuming repos are consumers, never second sources of truth.
 - **Generated assets & licenses:** Keep vendored icons (`pnpm icons:verify`) and font license inventory (`pnpm licenses:verify`) in sync whenever adding icons or font files.
-- **Package publication:** Publishing to npm (`publish-packages.yml`) requires explicit approval and `pnpm release:verify`.
+- **Package publication:** Publishing a GitHub Release publishes to npm (`publish-packages.yml`), so get explicit approval first and run `pnpm release:verify`.

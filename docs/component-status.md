@@ -30,16 +30,20 @@ consumers as rendered HTML through `@jflamb/keycaps-react/static`.
 
 | Component | Mode 1 (static render) | Note |
 | --- | --- | --- |
-| Button, LinkButton, Badge, Card, Field, Banner | Yes | States come from `static.css` |
+| Button, LinkButton, Badge, Card, Field, SearchField, Banner | Yes | States come from `static.css` |
 | Icon | Yes | Paints with `currentColor` and needs no stylesheet at all |
 | AppShell, PageHeader, EmptyState, DescriptionList, SkipLink, CodeBlock | Yes | SkipLink needs no `static.css` entry — `base.css` already covers it in every mode |
 | DataTable | Yes | It has no interactive state at all, which is the price of this row. A row hover would have to come from React Aria's collection components, and those need a runtime; the scroll container's focus ring comes from `base.css` |
 | Disclosure | Yes | The only entry here that is fully interactive in Mode 1, because the interaction is the browser's. It needs no `static.css` entry and has no `styles.css` rule either — the whole treatment is in `base.css`, the standing SkipLink already has |
 | Select, Popover, ThemeToggle, Dialog | **No** | Behavior cannot degrade to CSS. `renderStatic` throws on each. Dialog is the sharpest case: a `<dialog>` opens only when something calls `showModal()`, so on a page with no JavaScript it is not a degraded modal but an invisible element |
 
-Two controls render in Mode 1 but do nothing there, and neither has a no-JS
-behavior to degrade to: Banner's dismiss and CodeBlock's copy control. Do not
-render them on a statically rendered page.
+Four controls render in Mode 1 but do nothing there, and none has a no-JS
+behavior to degrade to: Banner's dismiss, CodeBlock's copy control, the clear
+button SearchField shows when it has a value, and `AppShellNavTrigger`, whose
+drawer needs JavaScript to open. Do not render them on a statically rendered
+page; give a static SearchField no default value. The same goes for a closed
+`PopoverTrigger`: only its trigger button reaches the markup, so `renderStatic`
+cannot see the Popover and does not throw.
 
 The automated browser matrix covers Chromium, explicit light and dark themes,
 forced colors, reduced motion, and 320-CSS-pixel reflow. It additionally asserts
