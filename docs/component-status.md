@@ -41,7 +41,9 @@ Four controls render in Mode 1 but do nothing there, and none has a no-JS
 behavior to degrade to: Banner's dismiss, CodeBlock's copy control, the clear
 button SearchField shows when it has a value, and `AppShellNavTrigger`, whose
 drawer needs JavaScript to open. Do not render them on a statically rendered
-page; give a static SearchField no default value.
+page; give a static SearchField no default value. The same goes for a closed
+`PopoverTrigger`: only its trigger button reaches the markup, so `renderStatic`
+cannot see the Popover and does not throw.
 
 The automated browser matrix covers Chromium, explicit light and dark themes,
 forced colors, reduced motion, and 320-CSS-pixel reflow. It additionally asserts
