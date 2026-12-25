@@ -79,7 +79,7 @@ function parseFirstColumnCells(markdown: string, heading: string): string[] {
 }
 
 describe("docs/component-status.md stays in sync with packages/react/src/index.ts", () => {
-  const markdown = readFileSync(COMPONENT_STATUS_PATH, "utf8");
+  const markdown = readFileSync(COMPONENT_STATUS_PATH, "utf8").replace(/<!--[\s\S]*?-->/g, "");
   const runtimeExports = Object.entries(KeycapsReact);
   const runtimeExportNames = new Set(runtimeExports.map(([name]) => name));
 
