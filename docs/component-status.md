@@ -30,7 +30,7 @@ consumers as rendered HTML through `@jflamb/keycaps-react/static`.
 
 | Component | Mode 1 (static render) | Note |
 | --- | --- | --- |
-| Button, LinkButton, Badge, Card, Field, Banner | Yes | States come from `static.css` |
+| Button, LinkButton, Badge, Card, Field, SearchField, Banner | Yes | States come from `static.css` |
 | Icon | Yes | Paints with `currentColor` and needs no stylesheet at all |
 | AppShell, PageHeader, EmptyState, DescriptionList, SkipLink, CodeBlock | Yes | SkipLink needs no `static.css` entry — `base.css` already covers it in every mode |
 | DataTable | Yes | It has no interactive state at all, which is the price of this row. A row hover would have to come from React Aria's collection components, and those need a runtime; the scroll container's focus ring comes from `base.css` |

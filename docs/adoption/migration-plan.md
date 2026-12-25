@@ -3,6 +3,11 @@
 The program that moves `assistant-workbench`, `retirement-dashboard`,
 `knowledge`, `mcp-dnsimple`, and `mcp-unifi` onto Keycaps.
 
+> **Status note:** `retirement-dashboard` subsequently migrated to the
+> Lamplight design system (`lamplight-design-system`) rather than Keycaps; the
+> Phase 7 plan and earlier `retirement-dashboard` measurements below remain as
+> historical program record.
+
 **The objective is drift prevention.** The migration is how we get there, not the
 point of it. Every phase below is scored on whether it removes a place where the
 five repos can diverge — a missing component, a stale version, an unenforced
