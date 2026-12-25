@@ -27,4 +27,4 @@ pnpm check             # full CI gate (icons, citations, typecheck, licenses, te
 
 - **Single source of truth:** Keycaps owns tokens, fonts, and component contracts; consuming repos are consumers, never second sources of truth.
 - **Generated assets & licenses:** Keep vendored icons (`pnpm icons:verify`) and font license inventory (`pnpm licenses:verify`) in sync whenever adding icons or font files.
-- **Release verification:** Run `pnpm release:verify` before cutting a release (`publish-packages.yml`).
+- **Package publication:** Publishing a GitHub Release publishes to npm (`publish-packages.yml`), so get explicit approval first and run `pnpm release:verify`.

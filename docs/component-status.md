@@ -37,9 +37,10 @@ consumers as rendered HTML through `@jflamb/keycaps-react/static`.
 | Disclosure | Yes | The only entry here that is fully interactive in Mode 1, because the interaction is the browser's. It needs no `static.css` entry and has no `styles.css` rule either — the whole treatment is in `base.css`, the standing SkipLink already has |
 | Select, Popover, ThemeToggle, Dialog | **No** | Behavior cannot degrade to CSS. `renderStatic` throws on each. Dialog is the sharpest case: a `<dialog>` opens only when something calls `showModal()`, so on a page with no JavaScript it is not a degraded modal but an invisible element |
 
-Two controls render in Mode 1 but do nothing there, and neither has a no-JS
-behavior to degrade to: Banner's dismiss and CodeBlock's copy control. Do not
-render them on a statically rendered page.
+Three controls render in Mode 1 but do nothing there, and none has a no-JS
+behavior to degrade to: Banner's dismiss, CodeBlock's copy control, and the clear
+button SearchField shows when it has a value. Do not render them on a statically
+rendered page; give a static SearchField no default value.
 
 The automated browser matrix covers Chromium, explicit light and dark themes,
 forced colors, reduced motion, and 320-CSS-pixel reflow. It additionally asserts
